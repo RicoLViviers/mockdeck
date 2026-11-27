@@ -30,6 +30,7 @@
     "src/",
     "examples/",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "repository": {

@@ -116,3 +116,25 @@ test("loads the bundled example data", () => {
         { id: 2, name: "Alice", email: "alice@example.com" }
     ]);
 });
+
+test("rejects data records without IDs and duplicate IDs", () => {
+    assert.throws(
+        () => new DataStore({ users: [{ name: "Missing ID" }] }),
+        /must have a string or number id/
+    );
+    assert.throws(
+        () => new DataStore({ users: [{ id: 1 }, { id: "1" }] }),
+        /duplicate id/
+    );
+});
+
+test("generates safe numeric IDs when possible and UUIDs otherwise", () => {
+    const empty = new DataStore({ items: [] });
+    assert.equal(empty.create("items", { name: "First" }).id, 1);
+
+    const negative = new DataStore({ items: [{ id: -1 }] });
+    assert.equal(negative.create("items", { name: "Next" }).id, 0);
+
+    const atLimit = new DataStore({ items: [{ id: Number.MAX_SAFE_INTEGER }] });
+    assert.match(atLimit.create("items", { name: "Beyond limit" }).id, /^[0-9a-f-]{36}$/i);
+});

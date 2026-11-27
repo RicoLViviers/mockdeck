@@ -56,7 +56,8 @@ class DataStore {
             const numericIds = records
                 .map((item) => item.id)
                 .filter((id) => typeof id === "number" && Number.isSafeInteger(id));
-            const nextNumericId = numericIds.reduce((max, id) => Math.max(max, id), 0) + 1;
+            const maxNumericId = numericIds.reduce((max, id) => Math.max(max, id), Number.NEGATIVE_INFINITY);
+            const nextNumericId = numericIds.length === 0 ? 1 : maxNumericId + 1;
             created.id = numericIds.length === records.length && Number.isSafeInteger(nextNumericId)
                 ? nextNumericId
                 : crypto.randomUUID();
