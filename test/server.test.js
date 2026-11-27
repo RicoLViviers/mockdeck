@@ -37,6 +37,9 @@ test("lists resources, filters records, and retrieves an item", async () => {
     assert.equal(filtered.response.status, 200);
     assert.deepEqual(filtered.body, [{ id: 2, name: "Alice", role: "user" }]);
 
+    const unmatched = await request("/users?missing=undefined");
+    assert.deepEqual(unmatched.body, []);
+
     const item = await request("/users/1");
     assert.equal(item.response.status, 200);
     assert.deepEqual(item.body, { id: 1, name: "Rico", role: "admin" });

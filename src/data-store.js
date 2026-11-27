@@ -40,7 +40,9 @@ class DataStore {
 
     list(name, filters) {
         const records = this.resources.get(name);
-        return records.filter((record) => filters.every(([key, value]) => String(record[key]) === value));
+        return records.filter((record) => filters.every(([key, value]) => (
+            Object.prototype.hasOwnProperty.call(record, key) && String(record[key]) === value
+        )));
     }
 
     get(name, id) {

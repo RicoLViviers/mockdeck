@@ -1,7 +1,7 @@
 {
   "name": "mockdeck",
-  "version": "0.0.1",
-  "description": "A zero-config CLI for generating mock REST APIs.",
+  "version": "0.1.0",
+  "description": "A zero-config CLI for running mock REST APIs from JSON.",
   "keywords": [
     "mockdeck",
     "mock-api",
@@ -18,8 +18,20 @@
     "mockdeck": "bin/mockdeck.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node bin/mockdeck.js",
+    "test": "node --test",
+    "check": "node --check bin/mockdeck.js && node --check src/cli.js && node --check src/data-store.js && node --check src/routes.js && node --check src/server.js"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/RicoLViviers/mockdeck"
